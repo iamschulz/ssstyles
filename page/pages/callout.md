@@ -16,13 +16,13 @@ You need to import the CSS file and assign the data attribute to use it.
 ```
 
 ```html
-<aside data-callout>
+<aside data-callout aria-label="Callout example">
 	<header><h3>Watch out!</h3></header>
 	<p>If you tellsomeone to watch out, you tell them to be careful or warn them of a danger.</p>
 </aside>
 ```
 
-<aside data-callout>
+<aside data-callout aria-label="Callout example">
     <header><h3>Watch out!</h3></header>
     <p>If you tellsomeone to watch out, you tell them to be careful or warn them of a danger.</p>
 </aside>
@@ -30,7 +30,7 @@ You need to import the CSS file and assign the data attribute to use it.
 You can increase the importance by adding the accent colors to the data attribute.
 
 ```html
-<aside data-callout="accent">
+<aside data-callout="accent" aria-label="Accent callout example">
 	<header><h3>Watch out!</h3></header>
 	<p>
 		Watch Out! is the second studio album from Canadian post-hardcore band Alexisonfire, released on June 8, 2004.
@@ -38,7 +38,7 @@ You can increase the importance by adding the accent colors to the data attribut
 </aside>
 ```
 
-<aside data-callout="accent">
+<aside data-callout="accent" aria-label="Accent callout example">
     <header><h3>Watch out!</h3></header>
 	<p>Watch Out! is the second studio album from Canadian post-hardcore band Alexisonfire, released on June 8, 2004.</p>
 </aside>
@@ -46,7 +46,7 @@ You can increase the importance by adding the accent colors to the data attribut
 <br>
 
 ```html
-<aside data-callout="accent2">
+<aside data-callout="accent2" aria-label="Accent 2 callout example">
 	<header><h3>Watch out!</h3></header>
 	<p>
 		You may also use the term to inform others that your watch is broken and you're no longer able to tell the time.
@@ -54,7 +54,7 @@ You can increase the importance by adding the accent colors to the data attribut
 </aside>
 ```
 
-<aside data-callout="accent2">
+<aside data-callout="accent2" aria-label="Accent 2 callout example">
     <header><h3>Watch out!</h3></header>
     <p>You may also use the term to inform others that your watch is broken and you're no longer able to tell the time.</p>
 </aside>

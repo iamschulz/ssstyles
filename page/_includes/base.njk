@@ -25,7 +25,7 @@
 			<h1><a href="{{ '/' | url }}">Ssstyles</a> ›&nbsp;Base</h1>
 			<span>A simple style system &bull; v{{pkg.version}}</span>
 		</header>
-		<nav>
+		<nav aria-label="Page sections">
 			<ul>
 				<li><a href="{{ '/' | url }}">Back</a></li>
 				<li><a href="#base-styles">Base Styles</a></li>
@@ -197,8 +197,8 @@
     			<p>
     				<button id="dialogTrigger">Open dialog</button>
     			</p>
-    			<dialog id="dialog">
-    				<header>This is a sample dialog</header>
+    			<dialog id="dialog" aria-labelledby="dialogTitle">
+    				<header id="dialogTitle">This is a sample dialog</header>
     				<form method="dialog">
     					<p>Boo, I'm a jump scare!</p>
     					<button type="submit">Close dialog</button>
@@ -235,7 +235,7 @@
 			</section>
 		</main>
 		<footer>
-			<nav>
+			<nav aria-label="Footer">
 				<ul>
 					<li>✌️ Made by <a href="https://iamschulz.com">me</a> in 2024<br></li>
 					<li>💻 <a href="https://github.com/iamschulz/ssstyles">Source Code</a><br></li>

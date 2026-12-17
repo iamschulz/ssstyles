@@ -11,7 +11,17 @@ const getSvgContent = function (file) {
 		return contents;
 	});
 
-	return data.toString("utf8");
+	// strip XML prolog and DOCTYPE
+	return data
+		.toString("utf8")
+		.replace(/<\?xml[^>]*\?>\s*/g, "")
+		.replace(/<!DOCTYPE[^>]*>\s*/gi, "");
+};
+
+// fix html ids (pure version nums are invalid)
+const slugify = (s) => {
+	const slug = markdownItAnchor.defaults.slugify(s);
+	return /^[0-9]/.test(slug) ? `v${slug}` : slug;
 };
 
 module.exports = (eleventyConfig) => {
@@ -27,6 +37,7 @@ module.exports = (eleventyConfig) => {
 		markdownIt({
 			html: true,
 		}).use(markdownItAnchor, {
+			slugify,
 			permalink: markdownItAnchor.permalink.linkInsideHeader({
 				placement: "before",
 			}),
