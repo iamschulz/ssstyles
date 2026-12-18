@@ -1,5 +1,6 @@
 :root {
 	--body-width: 45rem;
+	--breakpoint: 85rem;
 
 	--font: sans-serif;
 	--font-mono: monospace;

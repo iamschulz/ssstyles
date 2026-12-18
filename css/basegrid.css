@@ -1,7 +1,21 @@
+@property --wide {
+	syntax: "<integer>";
+	inherits: true;
+	initial-value: 0;
+}
+
 :root {
-	--basegrid: "header header header" ". nav ." ". side ." ". content ." "footer footer footer";
-	--basegrid-cols: auto min(var(--body-width, 100%), 100%) auto;
-	--basegrid-rows: max-content max-content max-content 1fr max-content;
+	container-name: ssstyles;
+
+	--wide: clamp(0, tan(atan2(100vw - var(--breakpoint, 85rem), 1px)), 1); /* convert length to boolean */
+
+	--basegrid-narrow: var(--basegrid, "header header header" ". nav ." ". side ." ". content ." "footer footer footer");
+	--basegrid-narrow-cols: var(--basegrid-cols, auto min(var(--body-width, 100%), 100%) auto);
+	--basegrid-narrow-rows: var(--basegrid-rows, max-content max-content max-content 1fr max-content);
+
+	--basegrid-wide: "header header header header" ". nav side ." ". content side ." "footer footer footer footer";
+	--basegrid-wide-cols: 1fr var(--body-width, 100%) 0 1fr;
+	--basegrid-wide-rows: max-content max-content 1fr max-content;
 }
 
 body:not(:has(#__nuxt, #__next)), :where(#__nuxt, #__next) {
@@ -38,21 +52,63 @@ body:not(:has(#__nuxt, #__next)), :where(#__nuxt, #__next) {
 	}
 }
 
+[data-nav] {
+	grid-area: var(--nav-area, nav);
+	min-width: var(--nav-min-width, auto);
+	padding-inline-start: var(--nav-padding-inline-start, 0);
+
+	& > ul > li {
+		width: var(--nav-item-width, auto);
+		margin-bottom: var(--nav-item-margin-bottom, 0);
+	}
+}
+
+/* without style query support */
+body:not(:has(#__nuxt, #__next)), :where(#__nuxt, #__next) {
+	--basegrid: var(--basegrid-narrow);
+	--basegrid-cols: var(--basegrid-narrow-cols);
+	--basegrid-rows: var(--basegrid-narrow-rows);
+}
+
 @media (min-width: 85rem) {
-	:root {
-		--basegrid: "header header header header" ". nav side ." ". content side ." "footer footer footer footer";
-		--basegrid-cols: 1fr var(--body-width, 100%) 0 1fr;
-		--basegrid-rows: max-content max-content 1fr max-content;
+	body:not(:has(#__nuxt, #__next)), :where(#__nuxt, #__next) {
+		--basegrid: var(--basegrid-wide);
+		--basegrid-cols: var(--basegrid-wide-cols);
+		--basegrid-rows: var(--basegrid-wide-rows);
+		--nav-area: side;
+		--nav-min-width: 20ch;
+		--nav-padding-inline-start: 1rem;
+		--nav-item-width: 100%;
+		--nav-item-margin-bottom: 1rem;
+	}
+}
+
+/* with style query support */
+@supports at-rule(@container) {
+	@container ssstyles style(--wide: 0) {
+		body:not(:has(#__nuxt, #__next)), :where(#__nuxt, #__next) {
+			--basegrid: var(--basegrid-narrow);
+			--basegrid-cols: var(--basegrid-narrow-cols);
+			--basegrid-rows: var(--basegrid-narrow-rows);
+			--nav-area: nav;
+			--nav-min-width: auto;
+			--nav-padding-inline-start: 0;
+			--nav-item-width: auto;
+			--nav-item-margin-bottom: 0;
+		}
 	}
 
-	[data-nav] {
-		grid-area: side;
-		min-width: 20ch;
-		padding-inline-start: 1rem;
-
-		& > ul > li {
-			width: 100%;
-			margin-bottom: 1rem;
+	@container ssstyles style(--wide: 1) {
+		body:not(:has(#__nuxt, #__next)), :where(#__nuxt, #__next) {
+			--basegrid: var(--basegrid-wide);
+			--basegrid-cols: var(--basegrid-wide-cols);
+			--basegrid-rows: var(--basegrid-wide-rows);
+			--nav-area: side;
+			--nav-min-width: 20ch;
+			--nav-padding-inline-start: 1rem;
+			--nav-item-width: 100%;
+			--nav-item-margin-bottom: 1rem;
 		}
 	}
 }
+

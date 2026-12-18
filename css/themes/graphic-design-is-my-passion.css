@@ -1,5 +1,6 @@
 :root {
 	--body-width: 45rem;
+	--breakpoint: 85rem;
 
 	--font: "Times New Roman", Times, serif;
 	--font-mono: Consolas, monaco, "Ubuntu Mono", "Liberation Mono", "Courier New", Courier, monospace;

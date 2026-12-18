@@ -2,6 +2,10 @@
 	syntax: "<length>";
 	inherits: true;
 }
+@property --breakpoint {
+	syntax: "<length>";
+	inherits: true;
+}
 @property --col-bg {
 	syntax: "<color>";
 	inherits: true;
