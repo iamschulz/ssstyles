@@ -50,20 +50,19 @@ You can configure the basegrid yourself by editing the values of those variables
 <aside data-callout>
 <header><h3>Breakpoints are dangerous</h3></header>
 <p>Please notice that the media query that breaks the navigation out to the side is set to <code>--breakpoint</code>. It needs to fit together with <code>--body-width</code>. Increasing <code>--body-width</code> without resetting <code>--breakpoint</code> might break things.</p>
-<p>Here's a rule of thumb to follow:<br>
-<pre><code>--breakpoint = 
+<p>Here's a rule of thumb to follow:</p>
+<pre><code>--breakpoint =
     --body-width
     + sidebar navigation width
-    + some safety distance</code></pre></p>
-<p>If you are unsure about your <a href="{{ './nav' | url }}">sidebar navigation</a> width, you can set it to a fixed value by defining <code>--sidebar-width</code>
+    + some safety distance</code></pre>
+<p>If you are unsure about your <a href="{{ './nav' | url }}">sidebar navigation</a> width, you can set it to a fixed value by defining <code>--sidebar-width</code></p>
 </aside>
 
-<label><code>--body-width</code>: <input type="range" min="20" max="100" id="bodywidth"> <output></output></label> 
+<label><code>--body-width</code>: <input type="range" min="20" max="100" id="bodywidth"> <span></span></label> 
 
-<label><code>--sidebar-width</code>: <input type="range" min="0" max="30" id="sidewidth"> <output></output></label> 
+<label><code>--sidebar-width</code>: <input type="range" min="0" max="30" id="sidewidth"> <span></span></label> 
 
-<label><code>--breakpoint</code>: <input type="range" min="1" max="100" id="breakpoint"> <output></output></label>
-
+<label><code>--breakpoint</code>: <input type="range" min="1" max="100" id="breakpoint"> <span></span></label>
 <script>
     document.querySelector('#base-grid-vis').addEventListener('change', (e) => {
         document.body.classList.toggle('demo-layout', e.target.checked);
