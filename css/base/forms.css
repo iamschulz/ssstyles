@@ -11,6 +11,10 @@ fieldset {
 	}
 }
 
+input, output, label {
+	vertical-align: center;
+}
+
 input:not(:is([type="button"], [type="submit"], [type="reset"])),
 textarea,
 select {
