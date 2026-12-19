@@ -17,6 +17,10 @@ The stylesheet is configurable by a few custom properties.
 
 `--body-width` Sets the max width of the content area. It's default is `45rem`.
 
+`--sidebar-width` Sets the width of the sidebar navigation on large viewports. It defaults to `0rem`, which allows its content to expand to the right-hand side.
+
+`--breakpoint` is where the layout snaps from small mode to big mode, for example in the navigation or side bar. It defaults to `85rem`.
+
 `--border-radius` Sets the border-radius of various elements, like buttons, forms, code snippets and more. It's set to `10px` by default.
 
 ## Colors

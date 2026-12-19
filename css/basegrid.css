@@ -14,11 +14,11 @@
 	--basegrid-narrow-rows: var(--basegrid-rows, max-content max-content max-content 1fr max-content);
 
 	--basegrid-wide: "header header header header" ". nav side ." ". content side ." "footer footer footer footer";
-	--basegrid-wide-cols: 1fr var(--body-width, 100%) 0 1fr;
+	--basegrid-wide-cols: 1fr var(--body-width, 100%) var(--sidebar-width, 0) 1fr;
 	--basegrid-wide-rows: max-content max-content 1fr max-content;
 }
 
-body:not(:has(#__nuxt, #__next)), :where(#__nuxt, #__next) {
+body:where(:not(:has(#__nuxt, #__next))), :where(#__nuxt, #__next) {
 	display: grid;
 	min-height: -webkit-fill-available;
     min-height: -moz-available;
