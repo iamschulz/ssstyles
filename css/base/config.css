@@ -2,6 +2,11 @@
 	syntax: "<length>";
 	inherits: true;
 }
+@property --sidebar-width {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0;
+}
 @property --breakpoint {
 	syntax: "<length>";
 	inherits: true;
