@@ -190,6 +190,8 @@ Update the following custom properties to personalize the stylesheet:
 --line-height: <integer> | <length> | normal;
 --letter-spacing: <length>;
 --body-width: <length>;
+--sidebar-width: <length>;
+--breakpoint: <length>;
 --border-radius: <length>;
 ```
 

@@ -33,20 +33,76 @@ You can configure the basegrid yourself by editing the values of those variables
 
 ```css
 :root {
-	--basegrid: "header ." "nav side" "content side" "footer .";
-	--basegrid-rows: max-content max-content auto max-content;
-	--basegrid-cols: calc(100% - 1rem) 20ch;
+    --body-width: 45rem;
+    --sidebar-width: 0rem;
+    --breakpoint: 85rem;
+
+    --basegrid-narrow: "header header header" ". nav ." ". side ." ". content ." "footer footer footer";
+	--basegrid-narrow-cols: auto min(var(--body-width, 100%), 100%);
+	--basegrid-narrow-rows: max-content max-content max-content 1fr max-content;
+
+	--basegrid-wide: "header header header header" ". nav side ." ". content side ." "footer footer footer footer";
+	--basegrid-wide-cols: 1fr var(--body-width, 100%) 0 1fr;
+	--basegrid-wide-rows: max-content max-content 1fr max-content;
 }
 ```
 
 <aside data-callout>
 <header><h3>Breakpoints are dangerous</h3></header>
-<p>Please notice that the media query that breaks the navigation out to the side will not adhere to the <code>--body-width</code> variable. It is set to <code>85rem</code>. Increasing <code>--body-width</code> without overwriting the media query might break things.</p>
+<p>Please notice that the media query that breaks the navigation out to the side is set to <code>--breakpoint</code>. It needs to fit together with <code>--body-width</code>. Increasing <code>--body-width</code> without resetting <code>--breakpoint</code> might break things.</p>
+<p>Here's a rule of thumb to follow:</p>
+<pre><code>--breakpoint =
+    --body-width
+    + sidebar navigation width
+    + some safety distance</code></pre>
+<p>If you are unsure about your <a href="{{ './nav' | url }}">sidebar navigation</a> width, you can set it to a fixed value by defining <code>--sidebar-width</code></p>
 </aside>
 
+<label><code>--body-width</code>: <input type="range" min="20" max="100" id="bodywidth"> <span></span></label> 
+
+<label><code>--sidebar-width</code>: <input type="range" min="0" max="30" id="sidewidth"> <span></span></label> 
+
+<label><code>--breakpoint</code>: <input type="range" min="1" max="100" id="breakpoint"> <span></span></label>
 <script>
     document.querySelector('#base-grid-vis').addEventListener('change', (e) => {
         document.body.classList.toggle('demo-layout', e.target.checked);
+    });
+
+    const bwEl = document.querySelector('#bodywidth');
+    const bw = getComputedStyle(document.documentElement).getPropertyValue('--body-width');
+    bwEl.value = parseInt(bw);
+    bwEl.nextElementSibling.value = bw;
+    bwEl.addEventListener('input', (e) => {
+        bwEl.nextElementSibling.value = e.target.value + 'rem';
+    });
+    bwEl.addEventListener('change', (e) => {
+        document.documentElement.style.setProperty('--body-width', e.target.value + 'rem')
+        bwEl.nextElementSibling.value = e.target.value + 'rem';
+    });
+
+
+    const swEl = document.querySelector('#sidewidth');
+    const sw = getComputedStyle(document.documentElement).getPropertyValue('--sidebar-width');
+    swEl.value = parseInt(sw);
+    swEl.nextElementSibling.value = sw;
+    swEl.addEventListener('input', (e) => {
+        swEl.nextElementSibling.value = e.target.value + 'rem';
+    });
+    swEl.addEventListener('change', (e) => {
+        document.documentElement.style.setProperty('--sidebar-width', e.target.value + 'rem')
+        swEl.nextElementSibling.value = e.target.value + 'rem';
+    });
+
+    const bpEl = document.querySelector('#breakpoint');
+    const bp = getComputedStyle(document.documentElement).getPropertyValue('--breakpoint');
+    bpEl.value = parseInt(bp);
+    bpEl.nextElementSibling.value = bp;
+    bpEl.addEventListener('input', (e) => {
+        bpEl.nextElementSibling.value = e.target.value + 'rem';
+    });
+    bpEl.addEventListener('change', (e) => {
+        document.documentElement.style.setProperty('--breakpoint', e.target.value + 'rem')
+        bpEl.nextElementSibling.value = e.target.value + 'rem';
     });
 </script>
 
