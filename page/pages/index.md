@@ -84,6 +84,29 @@ You can save this link to your bookmarks and press it on any site to make it use
 <details>
 <summary>Show full changelog</summary>
 
+### 1.4.0
+- inline forms are vertically aligned
+- breakpoint is configurable by a custom property: `--breakpoint`
+- fix sidebar navigation on large viewports
+- sidebar navigation width is configruable by a custom property: `--sidebar-width`
+
+### 1.3.14
+- security updates
+- updated CI pipeline
+- updated docs html validity
+
+### 1.3.10 - 1.3.13
+- security updates
+
+### 1.3.9
+- fix details/summary on forced colors
+
+### 1.3.8
+- better high contrast mode
+
+### 1.3.7
+- add animation override
+
 ### 1.3.6
 - add rounded corners to dialog
 - make height and max-height transitionable
