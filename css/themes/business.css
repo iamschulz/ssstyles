@@ -1,5 +1,7 @@
 :root {
 	--body-width: 45rem;
+	--sidebar-width: 0rem;
+	--breakpoint: 85rem;
 
 	--font: Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans", Arial, sans-serif;
 	--font-mono: Consolas, monaco, "Ubuntu Mono", "Liberation Mono", "Courier New", Courier, monospace;

@@ -35,4 +35,4 @@ You need to import the CSS file and assign the data attribute to use it.
 </nav>
 ```
 
-Please note that this components does **not** handle the placement to the side when there's enough space. That's part of the [Base Grid](http://localhost:8080/layout/#base-grid).
+Please note that this components does **not** handle the placement to the side when there's enough space. That's part of the [Base Grid](/layout/#base-grid).
