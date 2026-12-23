@@ -33,7 +33,7 @@
 		<header>
 			<a data-skiplink href="#content">Skip to content</a>
 			<h1><a href="/ssstyles/">Ssstyles</a></h1>
-			<span>A simple style system &bull; v1.4.0</span>
+			<span>A simple style system &bull; v1.5.0</span>
 		</header>
 		<nav data-nav aria-label="Main">
 			<ul><li><a href="#install">Install</a></li><li><a href="#configuration">Configuration</a></li><li><a href="#themes">Themes</a></li><li><a href="#base-styles">Base Styles</a></li><li><a href="#components">Components</a></li><li><a href="#tips-and-tricks">Tips and Tricks</a></li></ul>
@@ -73,8 +73,8 @@
 <span class="token atrule"><span class="token rule">@import</span> <span class="token string">"ssstyles/css/all.css"</span> <span class="token function">layer</span><span class="token punctuation">(</span>base<span class="token punctuation">)</span><span class="token punctuation">;</span></span></code></pre>
 <h3 id="manual-installation" tabindex="-1"><a class="header-anchor" href="#manual-installation">#</a> Manual installation</h3>
 <p>You can also simply download the CSS file and include it however you wish:</p>
-<p><a href="https://cdn.jsdelivr.net/npm/ssstyles/dist/base.css" target="_blank" data-button>Base Styles (2.7kB)</a></p>
-<p><a href="https://cdn.jsdelivr.net/npm/ssstyles/dist/all.css" target="_blank" data-button>Base and Components (5.8kB)</a></p>
+<p><a href="https://cdn.jsdelivr.net/npm/ssstyles/dist/base.css" target="_blank" data-button>Base Styles (3.0kB)</a></p>
+<p><a href="https://cdn.jsdelivr.net/npm/ssstyles/dist/all.css" target="_blank" data-button>Base and Components (6.6kB)</a></p>
 <p>All file sizes are gzipped.</p>
 <h3 id="bookmarklet" tabindex="-1"><a class="header-anchor" href="#bookmarklet">#</a> Bookmarklet</h3>
 <p>You can save this link to your bookmarks and press it on any site to make it use this stylesheet:
@@ -82,6 +82,14 @@
 <h3 id="changelog" tabindex="-1"><a class="header-anchor" href="#changelog">#</a> Changelog</h3>
 <details>
 <summary>Show full changelog</summary>
+<h3 id="v1.5.0" tabindex="-1"><a class="header-anchor" href="#v1.5.0">#</a> 1.5.0</h3>
+<ul>
+<li>fix custom property registration: all configuration properties now have valid <code>@property</code> rules, with defaults from the default theme</li>
+<li>minimal theme uses <code>normal</code> instead of <code>initial</code> for <code>--line-height</code> and <code>--letter-spacing</code></li>
+<li>breaking change: setting a configuration property to <code>initial</code> now applies the default theme's value. Use <code>normal</code> to reset <code>--line-height</code> and <code>--letter-spacing</code></li>
+<li>themes use <code>light-dark()</code> on color assignments, shrinking the theme files</li>
+<li>security updates</li>
+</ul>
 <h3 id="v1.4.0" tabindex="-1"><a class="header-anchor" href="#v1.4.0">#</a> 1.4.0</h3>
 <ul>
 <li>inline forms are vertically aligned</li>
