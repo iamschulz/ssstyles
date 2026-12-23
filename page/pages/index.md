@@ -68,9 +68,9 @@ npm install ssstyles
 
 You can also simply download the CSS file and include it however you wish:
 
-<a href="https://cdn.jsdelivr.net/npm/ssstyles/dist/base.css" target="_blank" data-button>Base Styles (2.7kB)</a>
+<a href="https://cdn.jsdelivr.net/npm/ssstyles/dist/base.css" target="_blank" data-button>Base Styles (3.0kB)</a>
 
-<a href="https://cdn.jsdelivr.net/npm/ssstyles/dist/all.css" target="_blank" data-button>Base and Components (5.8kB)</a>
+<a href="https://cdn.jsdelivr.net/npm/ssstyles/dist/all.css" target="_blank" data-button>Base and Components (6.6kB)</a>
 
 All file sizes are gzipped.
 
@@ -84,10 +84,11 @@ You can save this link to your bookmarks and press it on any site to make it use
 <details>
 <summary>Show full changelog</summary>
 
-### 1.4.1
+### 1.5.0
 - fix custom property registration: all configuration properties now have valid `@property` rules, with defaults from the default theme
 - minimal theme uses `normal` instead of `initial` for `--line-height` and `--letter-spacing`
 - breaking change: setting a configuration property to `initial` now applies the default theme's value. Use `normal` to reset `--line-height` and `--letter-spacing`
+- themes use `light-dark()` on color assignments, shrinking the theme files
 
 ### 1.4.0
 - inline forms are vertically aligned
