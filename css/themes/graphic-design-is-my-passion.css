@@ -12,39 +12,18 @@
 	--letter-spacing: 0;
 
 	--border-radius: 50px;
+
+	--enable-animation: 1;
 }
 
-:root, [force-scheme="light"] {
-	--col-bg: #ff0;
-	--col-bg2: #0ff;
-	--col-bg3: #fc0;
-	--col-fg: #000;
-	--col-fg2: #000;
-	--col-accent: #00f;
-	--col-accent2: #f00;
-	--col-accent-contrast: #fff;
-}
-
-@media (prefers-color-scheme: dark) {
-	:root:not([force-scheme="light"]) {
-		--col-bg: #008;
-		--col-bg2: #800;
-		--col-bg3: #088;
-		--col-fg: #fff;
-		--col-fg2: #fff;
-		--col-accent: #ff0;
-		--col-accent2: #0ff;
-		--col-accent-contrast: #000;
-	}
-}
-
-[force-scheme="dark"] {
-	--col-bg: #008;
-	--col-bg2: #800;
-	--col-bg3: #088;
-	--col-fg: #fff;
-	--col-fg2: #fff;
-	--col-accent: #ff0;
-	--col-accent2: #0ff;
-	--col-accent-contrast: #000;
+:root,
+[force-scheme] {
+	--col-bg: light-dark(#ff0, #008);
+	--col-bg2: light-dark(#0ff, #800);
+	--col-bg3: light-dark(#fc0, #088);
+	--col-fg: light-dark(#000, #fff);
+	--col-fg2: light-dark(#000, #fff);
+	--col-accent: light-dark(#00f, #ff0);
+	--col-accent2: light-dark(#f00, #0ff);
+	--col-accent-contrast: light-dark(#fff, #000);
 }

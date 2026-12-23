@@ -1,6 +1,6 @@
 {
 	"name": "ssstyles",
-	"version": "1.4.0",
+	"version": "1.5.0",
 	"description": "Ssstyles is a very simple CSS style system",
 	"homepage": "https://iamschulz.github.io/ssstyles/",
 	"main": "dist/base.css",
@@ -11,6 +11,7 @@
 		"watch:css": "node ./esbuild.js --watch",
 		"watch:11ty": "eleventy --serve",
 		"watch:page": "npm-run-all --parallel watch:css watch:11ty",
+		"size": "npm run build:css && node ./size.js",
 		"validate": "html-validate dist_page/**/*.html",
 		"test": "echo \"Error: no test specified\" && exit 1"
 	},
@@ -32,17 +33,12 @@
 	"devDependencies": {
 		"@11ty/eleventy": "^3.1.2",
 		"@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
-		"eleventy-plugin-toc": "^1.1.5",
 		"esbuild": "^0.28.1",
 		"html-validate": "^11.29.0",
 		"markdown-it": "^14.0.0",
 		"markdown-it-anchor": "^8.6.7",
 		"npm-run-all": "^4.1.5",
 		"prism-themes": "^1.9.0"
-	},
-	"overrides": {
-		"css-select": "^7.0.0",
-		"css-what": "^8.1.0"
 	},
 	"repository": {
 		"type": "git",

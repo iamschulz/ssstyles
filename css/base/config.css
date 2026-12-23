@@ -1,6 +1,7 @@
 @property --body-width {
-	syntax: "<length>";
+	syntax: "*";
 	inherits: true;
+	initial-value: 45rem;
 }
 @property --sidebar-width {
 	syntax: "<length>";
@@ -8,74 +9,92 @@
 	initial-value: 0;
 }
 @property --breakpoint {
-	syntax: "<length>";
+	syntax: "*";
 	inherits: true;
+	initial-value: 85rem;
 }
 @property --col-bg {
 	syntax: "<color>";
 	inherits: true;
+	initial-value: #eee;
 }
 @property --col-bg2 {
 	syntax: "<color>";
 	inherits: true;
+	initial-value: #e8e8e8;
 }
 @property --col-bg3 {
 	syntax: "<color>";
 	inherits: true;
+	initial-value: #dfdfdf;
 }
 @property --col-fg {
 	syntax: "<color>";
 	inherits: true;
+	initial-value: #333;
 }
 @property --col-fg2 {
 	syntax: "<color>";
 	inherits: true;
+	initial-value: #7c8386;
 }
 @property --col-accent {
 	syntax: "<color>";
 	inherits: true;
+	initial-value: #b2033a;
 }
 @property --col-accent2 {
 	syntax: "<color>";
 	inherits: true;
+	initial-value: #1c618f;
 }
 @property --col-accent-contrast {
 	syntax: "<color>";
 	inherits: true;
+	initial-value: #eee;
 }
 @property --font {
-	syntax: "<string>";
+	syntax: "*";
 	inherits: true;
+	initial-value: Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans", Arial, sans-serif;
 }
 @property --font-mono {
-	syntax: "<string>";
+	syntax: "*";
 	inherits: true;
+	initial-value: Consolas, monaco, "Ubuntu Mono", "Liberation Mono", "Courier New", Courier, monospace;
 }
+/* no initial value: falls back to --font */
 @property --font-accent {
-	syntax: "<string>";
+	syntax: "*";
 	inherits: true;
 }
 @property --font-size-min {
-	syntax: "<length>";
+	syntax: "*";
 	inherits: true;
+	initial-value: 1rem;
 }
 @property --font-size-max {
-	syntax: "<length>";
+	syntax: "*";
 	inherits: true;
+	initial-value: 1.2rem;
 }
 @property --line-height {
-	syntax: "<integer> | <length> | normal";
+	syntax: "<number> | <length> | normal";
 	inherits: true;
+	initial-value: 1.6;
 }
 @property --letter-spacing {
-	syntax: "<length>";
+	syntax: "*";
 	inherits: true;
+	initial-value: 0.01875em;
 }
 @property --border-radius {
-	syntax: "<length>";
+	syntax: "*";
 	inherits: true;
+	initial-value: 10px;
 }
 @property --enable-animation {
 	syntax: "<integer>";
 	inherits: true;
+	initial-value: 1;
 }
