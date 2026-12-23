@@ -89,6 +89,7 @@ You can save this link to your bookmarks and press it on any site to make it use
 - minimal theme uses `normal` instead of `initial` for `--line-height` and `--letter-spacing`
 - breaking change: setting a configuration property to `initial` now applies the default theme's value. Use `normal` to reset `--line-height` and `--letter-spacing`
 - themes use `light-dark()` on color assignments, shrinking the theme files
+- security updates
 
 ### 1.4.0
 - inline forms are vertically aligned

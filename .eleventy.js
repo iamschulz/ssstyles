@@ -1,6 +1,5 @@
 const markdownIt = require("markdown-it");
 const markdownItAnchor = require("markdown-it-anchor");
-const pluginTOC = require("eleventy-plugin-toc");
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
 const fs = require("fs");
 
@@ -43,10 +42,6 @@ module.exports = (eleventyConfig) => {
 			}),
 		})
 	);
-	eleventyConfig.addPlugin(pluginTOC, {
-		ul: "ol",
-		flat: true,
-	});
 	eleventyConfig.addPlugin(syntaxHighlight);
 	eleventyConfig.addShortcode("svg", getSvgContent);
 
