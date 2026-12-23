@@ -11,6 +11,7 @@
 		"watch:css": "node ./esbuild.js --watch",
 		"watch:11ty": "eleventy --serve",
 		"watch:page": "npm-run-all --parallel watch:css watch:11ty",
+		"size": "npm run build:css && node ./size.js",
 		"validate": "html-validate dist_page/**/*.html",
 		"test": "echo \"Error: no test specified\" && exit 1"
 	},
