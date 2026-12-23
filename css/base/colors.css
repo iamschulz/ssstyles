@@ -4,6 +4,14 @@
 	color: var(--col-fg);
 }
 
+[force-scheme="light"] {
+	color-scheme: light;
+}
+
+[force-scheme="dark"] {
+	color-scheme: dark;
+}
+
 * {
 	accent-color: var(--col-accent);
 }
