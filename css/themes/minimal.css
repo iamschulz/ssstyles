@@ -8,8 +8,8 @@
 	--font-accent: var(--font);
 	--font-size-min: 1rem;
 	--font-size-max: 1rem;
-	--line-height: initial;
-	--letter-spacing: initial;
+	--line-height: normal;
+	--letter-spacing: normal;
 
 	--border-radius: 0px;
 }
